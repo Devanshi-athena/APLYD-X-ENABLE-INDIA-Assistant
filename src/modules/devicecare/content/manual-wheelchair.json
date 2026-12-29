@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "id": "manual-wheelchair",
+    "version": "0.1.0-demo",
+    "status": "demo",
+    "reviewer": { "name": "PLACEHOLDER: reviewer not yet assigned", "role": "Wheelchair service professional (to be named)" },
+    "approvedOn": "2026-12-29",
+    "reviewBy": "2027-06-30"
+  },
+  "device": { "id": "manual-wheelchair", "name": { "en": "Manual wheelchair", "ta": "கைச் சக்கர நாற்காலி" }, "emoji": "🦽" },
+  "usage": [
+    {
+      "id": "brakes",
+      "title": { "en": "Using the brakes", "ta": "பிரேக்கைப் பயன்படுத்துதல்" },
+      "steps": [
+        { "en": "Push both brake levers fully on before you get in or out.", "ta": "ஏறும் முன் அல்லது இறங்கும் முன் இரண்டு பிரேக்குகளையும் முழுமையாகப் போடவும்." },
+        { "en": "Check the chair does not roll before you move your body.", "ta": "உடலை நகர்த்தும் முன் நாற்காலி உருளவில்லை என்பதைச் சரிபார்க்கவும்." }
+      ]
+    },
+    {
+      "id": "folding",
+      "title": { "en": "Folding", "ta": "மடித்தல்" },
+      "steps": [
+        { "en": "Remove the cushion first.", "ta": "முதலில் குஷனை எடுக்கவும்." },
+        { "en": "Lift the middle of the seat upwards to fold.", "ta": "மடிக்க இருக்கையின் நடுப்பகுதியை மேலே தூக்கவும்." }
+      ]
+    }
+  ],
+  "dailyChecks": [
+    { "id": "tyres", "emoji": "🛞", "text": { "en": "Tyres are firm", "ta": "டயர்கள் கடினமாக உள்ளன" }, "howTo": { "en": "Press each tyre with your thumb. It should barely press in.", "ta": "ஒவ்வொரு டயரையும் கட்டைவிரலால் அழுத்தவும். சிறிதளவே அழுந்த வேண்டும்." } },
+    { "id": "brakes", "emoji": "🛑", "text": { "en": "Brakes hold", "ta": "பிரேக்குகள் பிடிக்கின்றன" }, "howTo": { "en": "Put both brakes on and gently push the chair. It should not move.", "ta": "இரண்டு பிரேக்குகளையும் போட்டு நாற்காலியை மெதுவாகத் தள்ளவும். அது நகரக்கூடாது." } },
+    { "id": "seat", "emoji": "🧽", "text": { "en": "Seat is clean", "ta": "இருக்கை சுத்தமாக உள்ளது" }, "howTo": { "en": "Wipe the seat and backrest with a damp cloth.", "ta": "ஈரத் துணியால் இருக்கையையும் சாய்வையும் துடைக்கவும்." } },
+    { "id": "cushion", "emoji": "🟫", "text": { "en": "Cushion is in good shape", "ta": "குஷன் நல்ல நிலையில் உள்ளது" }, "howTo": { "en": "Look for tears, flat spots or wet areas.", "ta": "கிழிசல், தட்டையான பகுதி அல்லது ஈரம் உள்ளதா எனப் பார்க்கவும்." } }
+  ],
+  "redFlags": [
+    { "id": "brake-slips", "emoji": "⚠️", "label": { "en": "Brake slips", "ta": "பிரேக் வழுக்குகிறது" }, "advice": { "en": "Do not rely on the brakes. Ask someone to hold the chair when you move in or out. Do not try to repair it yourself. Contact a service centre.", "ta": "பிரேக்கை நம்ப வேண்டாம். ஏறும்போதும் இறங்கும்போதும் நாற்காலியைப் பிடிக்க ஒருவரை அழைக்கவும். நீங்களே சரிசெய்ய முயல வேண்டாம். சேவை மையத்தைத் தொடர்பு கொள்ளவும்." } },
+    { "id": "wheel-wobbles", "emoji": "⚠️", "label": { "en": "Wheel wobbles", "ta": "சக்கரம் ஆடுகிறது" }, "advice": { "en": "Move slowly and avoid slopes. Do not try to repair it yourself. Contact a service centre.", "ta": "மெதுவாக நகரவும், சரிவுகளைத் தவிர்க்கவும். நீங்களே சரிசெய்ய முயல வேண்டாம். சேவை மையத்தைத் தொடர்பு கொள்ளவும்." } },
+    { "id": "frame-crack", "emoji": "⚠️", "label": { "en": "Crack in frame", "ta": "சட்டத்தில் விரிசல்" }, "advice": { "en": "Stop using the chair if you can do so safely. Do not try to repair it yourself. Contact a service centre.", "ta": "பாதுகாப்பாக முடிந்தால் நாற்காலியைப் பயன்படுத்துவதை நிறுத்தவும். நீங்களே சரிசெய்ய முயல வேண்டாம். சேவை மையத்தைத் தொடர்பு கொள்ளவும்." } }
+  ],
+  "emergency": { "en": "If you have fallen or are hurt, call for help first: 112.", "ta": "நீங்கள் விழுந்திருந்தால் அல்லது காயமடைந்திருந்தால், முதலில் உதவிக்கு அழைக்கவும்: 112." },
+  "services": [
+    { "id": "svc-1", "placeholder": true, "phone": "0000000000", "lastVerified": "2026-12-29", "name": { "en": "Placeholder Service Centre A", "ta": "மாதிரி சேவை மையம் A" }, "area": { "en": "City centre (placeholder)", "ta": "நகர மையம் (மாதிரி)" }, "services": { "en": "Wheelchair repair, brakes, tyres", "ta": "சக்கர நாற்காலி பழுது, பிரேக், டயர்" } },
+    { "id": "svc-2", "placeholder": true, "phone": "0000000000", "lastVerified": "2026-12-29", "name": { "en": "Placeholder Partner Organisation B", "ta": "மாதிரி கூட்டாளர் அமைப்பு B" }, "area": { "en": "District (placeholder)", "ta": "மாவட்டம் (மாதிரி)" }, "services": { "en": "Referral and loan chairs", "ta": "பரிந்துரை மற்றும் தற்காலிக நாற்காலி" } }
+  ]
+}

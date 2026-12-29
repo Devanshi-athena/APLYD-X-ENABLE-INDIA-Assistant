@@ -1,0 +1,75 @@
+# Assist PWA: MyVoice · MyDay · DeviceCare
+
+Prototype for the APLYD × Enable India assistive-technology PoCs. It is one
+offline-first web app (PWA) in Tamil and English, with no server and no
+running cost.
+
+## Run
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # content and data checks
+npm run build      # production build in dist/ (static files, host anywhere)
+npm run preview    # serve the build locally to test offline/install
+```
+
+To test offline: run `npm run build && npm run preview`, open the page once,
+then switch the browser or device to offline/airplane mode and reload.
+
+## Deploy (free)
+
+`dist/` is plain static files. Use Cloudflare Pages or Netlify (build command
+`npm run build`, output `dist`). HTTPS is required for install, offline use
+and the microphone, and both hosts provide it.
+
+## Structure
+
+```
+src/
+  app/          shell: router, Home, Settings
+  core/         app-wide services, no module code
+    platform/   device access (call, share, files, storage). Swap web -> Capacitor here.
+    audio/      speech (recording -> audio file -> device voice -> large text) and recorder
+    i18n/       Tamil/English types and UI strings
+    settings/   language, text size, contrast, switch scanning, grid
+    storage/    small key-value store (settings)
+  data/         IndexedDB database (Dexie), backup/restore, test-log export
+  shared/       accessible UI kit, switch-scanning engine, styles
+  modules/
+    registry.ts the three modules (lazy-loaded)
+    myvoice/    types, demo board, screens
+    myday/      types, demo routines, screens
+    devicecare/ types, versioned content packs (JSON) + validator, screens
+public/
+  audio/        pre-generated speech files
+  symbols/      Mulberry symbol SVGs
+  icons/        app icons (placeholder; official logos are added later)
+```
+
+## Design rules
+
+- **Offline first.** Everything is precached; user data stays on the device (IndexedDB).
+- **Tamil + English for all text.** The `Localized` type enforces it; tests check content.
+- **Accessibility.** 48 dp targets, visible focus, text up to 200%, high contrast,
+  switch scanning (`data-scan` attribute), and no forced timing.
+- **DeviceCare safety.** Only versioned content with reviewer and review date;
+  "Not OK" and "Not sure" always go to Get help; no AI and no repair instructions.
+- **Licences.** Only commercial-safe sources (Mulberry symbols, our own code). No
+  Cboard/GPL code, no ARASAAC, and no copied WHO material.
+
+## Path after funding
+
+| Now | Later |
+|---|---|
+| PWA | Wrap with Capacitor: add `core/platform/native.ts` |
+| Data on device | Add a sync layer next to `src/data/db.ts` |
+| Content JSON in git | Admin panel with professional sign-off |
+| Audio files | Reuse for phone/IVR (Enable Vaani) |
+
+## Content status
+
+All content is **demo / placeholder**: vocabulary, routines, wheelchair guidance
+and service contacts. Tamil text is a first draft that needs native-speaker
+review. DeviceCare guidance needs approval by a qualified professional. Service
+numbers are placeholders and cannot be dialled.
