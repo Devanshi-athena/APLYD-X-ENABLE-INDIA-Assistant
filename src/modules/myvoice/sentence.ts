@@ -37,12 +37,22 @@ export function sentenceReducer(state: SentenceState, action: SentenceAction): S
   }
 }
 
-/** What is spoken: phrase speech if present, otherwise the label. */
+/** A picture on its own: its full phrase if it has one ("Water" -> "I want water"). */
 export function spokenText(symbol: AacSymbol, lang: Lang): string {
   const t = symbol.speech ?? symbol.label;
   return t[lang] || t.en;
 }
 
+function labelText(symbol: AacSymbol, lang: Lang): string {
+  return symbol.label[lang] || symbol.label.en;
+}
+
+/**
+ * What is spoken and shown for the whole sentence. Exactly what the user sees:
+ * a single picture uses its phrase; in a longer sentence each picture says
+ * only its own word, so no hidden words are added.
+ */
 export function sentenceText(items: SentenceItem[], lang: Lang): string {
-  return items.map((i) => spokenText(i.symbol, lang)).join(' ');
+  if (items.length === 1) return spokenText(items[0].symbol, lang);
+  return items.map((i) => labelText(i.symbol, lang)).join(' ');
 }

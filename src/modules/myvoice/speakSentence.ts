@@ -12,13 +12,15 @@ function request(item: SentenceItem, lang: Lang): SpeakRequest {
 }
 
 /**
- * One item: its recording / audio file / device voice.
- * Several items: play the clips in order if every item has one, otherwise
- * the device voice reads the whole sentence (smoother than mixing).
+ * One item: its recording / phrase audio file / device voice.
+ * Several items: play the users' own word recordings in order if every item
+ * has one; otherwise the device voice reads exactly sentenceText().
+ * (Shipped audio files hold whole phrases, so they are only used alone.)
  */
 export function speakSentence(items: SentenceItem[], lang: Lang): Promise<SpeakResult> {
   if (items.length === 1) return speak(request(items[0], lang));
-  const reqs = items.map((i) => request(i, lang));
-  if (reqs.every((r) => r.recording || r.audioFile)) return speakSequence(reqs);
+  const recordings = items.map((i) => i.recording?.[lang]);
+  if (recordings.every(Boolean))
+    return speakSequence(recordings.map((recording) => ({ text: '', lang, recording })));
   return speak({ text: sentenceText(items, lang), lang });
 }
