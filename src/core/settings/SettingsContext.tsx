@@ -3,6 +3,7 @@ import { kv } from '../storage/kv';
 import { DEFAULT_SETTINGS, type Settings } from './types';
 import { strings, type StringKey } from '../i18n/strings';
 import type { Localized } from '../i18n/types';
+import { ENABLED_LANGS } from '@/config';
 
 interface SettingsValue {
   settings: Settings;
@@ -16,7 +17,10 @@ interface SettingsValue {
 const Ctx = createContext<SettingsValue | null>(null);
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
-  const [settings, setSettings] = useState<Settings>(() => kv.get('settings', DEFAULT_SETTINGS));
+  const [settings, setSettings] = useState<Settings>(() => {
+    const saved = kv.get('settings', DEFAULT_SETTINGS);
+    return ENABLED_LANGS.includes(saved.lang) ? saved : { ...saved, lang: ENABLED_LANGS[0] };
+  });
 
   const update = useCallback((patch: Partial<Settings>) => {
     setSettings((prev) => {

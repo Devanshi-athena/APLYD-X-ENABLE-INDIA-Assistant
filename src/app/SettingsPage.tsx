@@ -3,6 +3,7 @@ import { useSettings } from '@/core/settings/SettingsContext';
 import type { Settings } from '@/core/settings/types';
 import { AppHeader } from '@/shared/components/AppHeader';
 import { BigButton } from '@/shared/components/BigButton';
+import { isMultilingual } from '@/config';
 import { exportBackup, exportTestLog, importBackup, resetAll } from '@/data/backup';
 
 function Choices<T extends string | number | boolean>({
@@ -49,15 +50,17 @@ export function SettingsPage() {
     <>
       <AppHeader title={t('settings')} />
       <main className="page settings">
-        <Choices
-          legend={t('language')}
-          value={settings.lang}
-          options={[
-            { value: 'en', label: 'English' },
-            { value: 'ta', label: 'தமிழ்' },
-          ]}
-          onChange={(lang) => update({ lang })}
-        />
+        {isMultilingual && (
+          <Choices
+            legend={t('language')}
+            value={settings.lang}
+            options={[
+              { value: 'en', label: 'English' },
+              { value: 'ta', label: 'தமிழ்' },
+            ]}
+            onChange={(lang) => update({ lang })}
+          />
+        )}
         <Choices
           legend={t('textSize')}
           value={settings.textScale}

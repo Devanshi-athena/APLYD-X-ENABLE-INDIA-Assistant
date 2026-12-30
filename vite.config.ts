@@ -19,7 +19,7 @@ export default defineConfig({
       manifest: {
         name: 'Assist Prototype: MyVoice, MyDay, DeviceCare',
         short_name: 'Assist',
-        description: 'Offline assistive prototype in Tamil and English.',
+        description: 'Offline assistive prototype: MyVoice, MyDay and DeviceCare.',
         lang: 'en',
         start_url: './',
         scope: './',

@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { useSettings } from '@/core/settings/SettingsContext';
 import { mv } from '../strings';
+import { isMultilingual } from '@/config';
 import { sentenceText, type SentenceItem } from '../sentence';
 import { SymbolVisual } from './SymbolTile';
 
 /**
  * Full-screen message for the listener (MV-10). Used when sound fails,
  * when sound is off, or when the user taps "Show".
- * Shows the sentence in the current language, and the other language below.
+ * Shows the sentence in the current language (and the other one below, when enabled).
  */
 export function LargeTextView({
   items,
@@ -46,9 +47,11 @@ export function LargeTextView({
       <p className="large-view__text" lang={settings.lang}>
         {sentenceText(items, settings.lang)}
       </p>
-      <p className="large-view__other" lang={other}>
-        {sentenceText(items, other)}
-      </p>
+      {isMultilingual && (
+        <p className="large-view__other" lang={other}>
+          {sentenceText(items, other)}
+        </p>
+      )}
       <div className="large-view__actions">
         <button type="button" data-scan className="bar-btn bar-btn--primary" onClick={onSpeakAgain}>
           🔊 {L(mv.speakAgain)}

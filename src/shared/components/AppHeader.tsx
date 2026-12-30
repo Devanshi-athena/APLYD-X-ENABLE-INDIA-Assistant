@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router';
 import { useSettings } from '@/core/settings/SettingsContext';
 import { useOnline } from '../useOnline';
+import { isMultilingual } from '@/config';
 
 interface Props {
   title: string;
@@ -27,15 +28,17 @@ export function AppHeader({ title, back = true, accent }: Props) {
           {t('offline')}
         </span>
       )}
-      <button
-        type="button"
-        data-scan
-        className="header-btn"
-        aria-label={`${t('language')}: ${settings.lang === 'en' ? 'English' : 'தமிழ்'}`}
-        onClick={() => update({ lang: settings.lang === 'en' ? 'ta' : 'en' })}
-      >
-        {settings.lang === 'en' ? 'தமிழ்' : 'English'}
-      </button>
+      {isMultilingual && (
+        <button
+          type="button"
+          data-scan
+          className="header-btn"
+          aria-label={`${t('language')}: ${settings.lang === 'en' ? 'English' : 'தமிழ்'}`}
+          onClick={() => update({ lang: settings.lang === 'en' ? 'ta' : 'en' })}
+        >
+          {settings.lang === 'en' ? 'தமிழ்' : 'English'}
+        </button>
+      )}
       <Link to="/settings" data-scan className="header-btn">
         ⚙ <span className="sr-only-sm">{t('settings')}</span>
       </Link>

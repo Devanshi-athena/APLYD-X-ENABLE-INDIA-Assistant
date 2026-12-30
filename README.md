@@ -1,8 +1,11 @@
 # Assist PWA: MyVoice · MyDay · DeviceCare
 
 Prototype for the APLYD × Enable India assistive-technology PoCs. It is one
-offline-first web app (PWA) in Tamil and English, with no server and no
-running cost.
+offline-first web app (PWA) with no server and no running cost. The app is
+currently English only; Tamil is built in and can be switched on in
+`src/config.ts`.
+
+Progress and next steps: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Run
 
@@ -50,7 +53,9 @@ public/
 ## Design rules
 
 - **Offline first.** Everything is precached; user data stays on the device (IndexedDB).
-- **Tamil + English for all text.** The `Localized` type enforces it; tests check content.
+- **English now, Tamil ready.** All content is stored in English and Tamil (the
+  `Localized` type enforces it; tests check content). `src/config.ts` sets which
+  languages users see.
 - **Accessibility.** 48 dp targets, visible focus, text up to 200%, high contrast,
   switch scanning (`data-scan` attribute), and no forced timing.
 - **DeviceCare safety.** Only versioned content with reviewer and review date;

@@ -7,6 +7,7 @@ import { db, logEvent } from '@/data/db';
 import { downscaleImage, uid, useBlobUrl } from '@/shared/media';
 import { demoBoard } from '../data/board';
 import { mv } from '../strings';
+import { ENABLED_LANGS } from '@/config';
 
 /**
  * Add a personal word: photo, label and own voice in Tamil and English,
@@ -115,10 +116,14 @@ export function AddWordForm({
         {L(mv.labelEn)}
       </label>
       <input id="word-en" className="text-input" lang="en" value={en} onChange={(e) => setEn(e.target.value)} autoComplete="off" />
-      <label className="field-label" htmlFor="word-ta">
-        {L(mv.labelTa)}
-      </label>
-      <input id="word-ta" className="text-input" lang="ta" value={ta} onChange={(e) => setTa(e.target.value)} autoComplete="off" />
+      {ENABLED_LANGS.includes('ta') && (
+        <>
+          <label className="field-label" htmlFor="word-ta">
+            {L(mv.labelTa)}
+          </label>
+          <input id="word-ta" className="text-input" lang="ta" value={ta} onChange={(e) => setTa(e.target.value)} autoComplete="off" />
+        </>
+      )}
 
       <fieldset className="field">
         <legend>{L(mv.photo)}</legend>
@@ -146,8 +151,7 @@ export function AddWordForm({
         />
       </fieldset>
 
-      {recordButton('en')}
-      {recordButton('ta')}
+      {ENABLED_LANGS.map(recordButton)}
 
       <p className="field-label">{L(mv.userAgrees)}</p>
       <button type="submit" data-scan className="bar-btn bar-btn--primary" disabled={!!recordingLang}>

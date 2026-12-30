@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Prototype PWA: MyVoice, MyDay and DeviceCare in one offline-first app (Tamil and English).",
+  "description": "Prototype PWA: MyVoice, MyDay and DeviceCare in one offline-first app.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
