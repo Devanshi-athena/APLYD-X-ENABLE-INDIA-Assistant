@@ -18,7 +18,7 @@ const Ctx = createContext<SettingsValue | null>(null);
 
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings>(() => {
-    const saved = kv.get('settings', DEFAULT_SETTINGS);
+    const saved = { ...DEFAULT_SETTINGS, ...kv.get('settings', DEFAULT_SETTINGS) };
     return ENABLED_LANGS.includes(saved.lang) ? saved : { ...saved, lang: ENABLED_LANGS[0] };
   });
 
@@ -44,7 +44,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     () => ({
       settings,
       update,
-      t: (key) => strings[key][settings.lang],
+      t: (key) => (strings[key] as Localized)[settings.lang] || strings[key].en,
       L: (text) => text[settings.lang] || text.en,
     }),
     [settings, update],

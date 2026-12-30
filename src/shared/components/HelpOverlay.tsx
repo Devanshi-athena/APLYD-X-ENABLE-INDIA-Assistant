@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { Volume2 } from 'lucide-react';
 import { useSettings } from '@/core/settings/SettingsContext';
 import { speak } from '@/core/audio/speech';
+import { Pictogram } from '../ui/Pictogram';
 
 /**
- * "I need help": shown full screen and spoken, and it stays up until the
- * user or helper closes it (MD-05, MyDay flow A).
+ * "I need help": shown full screen and spoken once. It stays up until the
+ * user or helper closes it.
  */
 export function HelpOverlay({ message, closeLabel, onClose }: { message: string; closeLabel: string; onClose: () => void }) {
   const { settings } = useSettings();
@@ -19,16 +21,14 @@ export function HelpOverlay({ message, closeLabel, onClose }: { message: string;
   }, []); // speak once, when shown
 
   return (
-    <div className="large-view" role="alertdialog" aria-modal="true" aria-label={message}>
-      <span className="large-view__icon" aria-hidden="true">
-        🙋
-      </span>
-      <p className="large-view__text">{message}</p>
-      <div className="large-view__actions">
-        <button type="button" data-scan className="bar-btn" onClick={() => speak({ text: message, lang: settings.lang })}>
-          🔊 {message}
+    <div className="fullscreen fullscreen--accent" role="alertdialog" aria-modal="true" aria-label={message}>
+      <Pictogram symbol="help" size="xl" />
+      <p className="fullscreen__text">{message}</p>
+      <div className="fullscreen__actions">
+        <button type="button" data-scan className="btn btn--secondary btn--lg" onClick={() => speak({ text: message, lang: settings.lang })}>
+          <Volume2 /> {message}
         </button>
-        <button ref={closeRef} type="button" data-scan className="bar-btn bar-btn--primary" onClick={onClose}>
+        <button ref={closeRef} type="button" data-scan className="btn btn--primary btn--lg" onClick={onClose}>
           {closeLabel}
         </button>
       </div>

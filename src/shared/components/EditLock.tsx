@@ -1,13 +1,13 @@
 import { useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { LockKeyhole } from 'lucide-react';
 import { useSettings } from '@/core/settings/SettingsContext';
 import { db } from '@/data/db';
 
 /**
- * Helper-only screens (word editor, routine editor) sit behind the profile's
- * optional PIN. One unlock lasts 15 minutes across modules.
- * This guards against accidental changes; it is not security (the PIN is
- * stored on the device).
+ * Helper-only screens sit behind the profile's optional PIN. One unlock
+ * lasts 15 minutes across modules. This prevents accidental changes; it is
+ * not security (the PIN is stored on the device).
  */
 const UNLOCK_MS = 15 * 60_000;
 let unlockedUntil = 0;
@@ -24,13 +24,14 @@ export function EditLock({ children }: { children: ReactNode }) {
   const [wrong, setWrong] = useState(false);
   const [, rerender] = useState(0);
 
-  if (profile === undefined) return null; // loading
+  if (profile === undefined) return null;
   if (!profile?.editPin || Date.now() < unlockedUntil) return <>{children}</>;
 
   return (
-    <main className="page">
+    <main className="page page--narrow">
       <form
-        className="form"
+        className="card card--lg stack center"
+        style={{ alignItems: 'center' }}
         onSubmit={(e) => {
           e.preventDefault();
           if (value === profile.editPin) {
@@ -42,18 +43,22 @@ export function EditLock({ children }: { children: ReactNode }) {
           }
         }}
       >
-        <label htmlFor="pin" className="field-label">
+        <span className="list__icon" aria-hidden="true">
+          <LockKeyhole />
+        </span>
+        <h2 className="h2">{t('pinLocked')}</h2>
+        <label htmlFor="pin" className="field__label">
           {t('pinEnter')}
         </label>
         <input
           id="pin"
-          className="text-input text-input--pin"
+          className="input input--pin center"
           type="password"
           inputMode="numeric"
           autoComplete="off"
           autoFocus
           value={value}
-          onChange={(e) => setValue(e.target.value.replace(/\D/g, ''))}
+          onChange={(e) => setValue(e.target.value.replace(/\D/g, '').slice(0, 8))}
           aria-invalid={wrong}
           aria-describedby={wrong ? 'pin-error' : undefined}
         />
@@ -62,8 +67,8 @@ export function EditLock({ children }: { children: ReactNode }) {
             {t('pinWrong')}
           </p>
         )}
-        <button type="submit" data-scan className="bar-btn bar-btn--primary">
-          🔓 {t('unlock')}
+        <button type="submit" data-scan className="btn btn--primary">
+          {t('unlock')}
         </button>
       </form>
     </main>

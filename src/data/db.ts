@@ -1,7 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { CustomSymbol, MissingWord } from '@/modules/myvoice/types';
 import type { FirstThen, Routine, RoutineProgress, ScheduleItem } from '@/modules/myday/types';
-import type { CareRecord } from '@/modules/devicecare/types';
+import type { CareRecord, ContentGap, HelpCase, OwnedDevice } from '@/modules/devicecare/types';
 
 export interface Profile {
   id: string;
@@ -38,6 +38,9 @@ export class AppDB extends Dexie {
   progress!: Table<RoutineProgress, [string, string]>;
   firstThen!: Table<FirstThen, string>;
   careHistory!: Table<CareRecord, number>;
+  devices!: Table<OwnedDevice, string>;
+  helpCases!: Table<HelpCase, number>;
+  contentGaps!: Table<ContentGap, number>;
   testLog!: Table<TestEvent, number>;
 
   constructor() {
@@ -52,6 +55,12 @@ export class AppDB extends Dexie {
       firstThen: 'profileId',
       careHistory: '++id, profileId, deviceId, at',
       testLog: '++id, profileId, module, at',
+    });
+    // v2: DeviceCare devices, help cases and content gaps.
+    this.version(2).stores({
+      devices: 'id, profileId',
+      helpCases: '++id, profileId, deviceId, status',
+      contentGaps: '++id, profileId',
     });
   }
 }

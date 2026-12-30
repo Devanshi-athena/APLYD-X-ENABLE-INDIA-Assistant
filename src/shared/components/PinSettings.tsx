@@ -6,61 +6,63 @@ import { markEditUnlocked } from './EditLock';
 
 const VALID = /^\d{4,8}$/;
 
-/** Set or remove the profile's edit PIN (Settings screen). Removing needs the current PIN. */
+/** Set or remove the profile's helper PIN. Removing needs the current PIN. */
 export function PinSettings() {
   const { t, settings } = useSettings();
   const pid = settings.activeProfileId;
   const profile = useLiveQuery(() => db.profiles.get(pid).then((p) => p ?? null), [pid]);
   const [draft, setDraft] = useState('');
   const [wrong, setWrong] = useState(false);
-  const digits = (v: string) => v.replace(/\D/g, '').slice(0, 8);
+  const isSet = !!profile?.editPin;
 
   return (
-    <fieldset className="field">
-      <legend>{t('pinTitle')}</legend>
-      <p className="muted">{t('pinHelp')}</p>
-      <form
-        className="choice-row"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (profile?.editPin) {
-            if (draft !== profile.editPin) {
-              setWrong(true);
-              return;
-            }
-            void db.profiles.update(pid, { editPin: undefined });
-          } else {
-            if (!VALID.test(draft)) return;
-            void db.profiles.update(pid, { editPin: draft });
-            markEditUnlocked(); // the helper who set it stays in
+    <form
+      className="stack stack--sm"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (isSet) {
+          if (draft !== profile!.editPin) {
+            setWrong(true);
+            return;
           }
-          setDraft('');
-          setWrong(false);
-        }}
-      >
-        {profile?.editPin && <span>{t('pinIsSet')}</span>}
+          void db.profiles.update(pid, { editPin: undefined });
+        } else {
+          if (!VALID.test(draft)) return;
+          void db.profiles.update(pid, { editPin: draft });
+          markEditUnlocked(); // the helper who set it stays in
+        }
+        setDraft('');
+        setWrong(false);
+      }}
+    >
+      <div className="row row--between">
+        <span className="field__label">{t('pinTitle')}</span>
+        <span className={`badge ${isSet ? 'badge--success' : ''}`}>{isSet ? t('pinIsSet') : t('pinOff')}</span>
+      </div>
+      <p className="field__hint">{t('pinHelp')}</p>
+      <div className="row">
         <label className="sr-only" htmlFor="pin-setting">
-          {profile?.editPin ? t('pinCurrent') : t('pinNew')}
+          {isSet ? t('pinCurrent') : t('pinNew')}
         </label>
         <input
           id="pin-setting"
-          className="text-input text-input--pin"
+          className="input input--pin"
           type="password"
           inputMode="numeric"
           autoComplete="new-password"
-          placeholder={profile?.editPin ? t('pinCurrent') : t('pinNew')}
+          placeholder={isSet ? t('pinCurrent') : t('pinNew')}
           value={draft}
-          onChange={(e) => setDraft(digits(e.target.value))}
+          onChange={(e) => setDraft(e.target.value.replace(/\D/g, '').slice(0, 8))}
         />
-        <button type="submit" data-scan className="bar-btn" disabled={!VALID.test(draft)}>
-          {profile?.editPin ? `🔓 ${t('pinRemove')}` : `🔒 ${t('pinSave')}`}
+        <button type="submit" data-scan className={`btn ${isSet ? 'btn--danger-soft' : 'btn--primary'}`} disabled={!VALID.test(draft)}>
+          {isSet ? t('pinRemove') : t('pinSave')}
         </button>
-      </form>
+      </div>
       {wrong && (
         <p className="error" role="alert">
           {t('pinWrong')}
         </p>
       )}
-    </fieldset>
+    </form>
   );
 }

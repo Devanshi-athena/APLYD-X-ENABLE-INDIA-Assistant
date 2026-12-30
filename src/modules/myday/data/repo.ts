@@ -28,7 +28,7 @@ export function copyRoutine(source: Routine, pid: string, suffix: Localized): Ro
   return {
     ...source,
     id: uid(),
-    title: { en: `${source.title.en} ${suffix.en}`, ta: `${source.title.ta} ${suffix.ta}` },
+    title: { en: `${source.title.en} ${suffix.en}` },
     steps: source.steps.map((s) => ({ ...s, id: uid() })),
     source: 'custom',
     profileId: pid,
@@ -94,7 +94,7 @@ export async function changePlan(pid: string, fromId: string, toRoutineId: strin
   const items = await db.schedule.where('profileId').equals(pid).toArray();
   const to: ScheduleItem = { id: uid(), profileId: pid, routineId: toRoutineId, order: 0, status: 'todo' };
   const updated = insertAfter(items, fromId, to).map((i) =>
-    i.id === fromId ? { ...i, replacedBy: to.id, changeReason: reason.label, changeReasonEmoji: reason.emoji, changeSeen: false } : i,
+    i.id === fromId ? { ...i, replacedBy: to.id, changeReason: reason.label, changeReasonSymbol: reason.symbol, changeSeen: false } : i,
   );
   await replaceSchedule(pid, updated);
 }

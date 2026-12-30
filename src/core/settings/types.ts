@@ -22,6 +22,8 @@ export interface Settings {
   timersOn: boolean;
   /** Sound, vibration and motion are set independently (MD-11). */
   vibrationOn: boolean;
+  /** First-run setup finished. */
+  onboarded: boolean;
   activeProfileId: string;
 }
 
@@ -38,5 +40,6 @@ export const DEFAULT_SETTINGS: Settings = {
   repeatGuardMs: 0,
   timersOn: true,
   vibrationOn: true,
+  onboarded: false,
   activeProfileId: 'demo',
 };

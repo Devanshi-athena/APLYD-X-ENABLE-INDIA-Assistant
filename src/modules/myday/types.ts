@@ -3,6 +3,9 @@ import type { Lang, Localized } from '@/core/i18n/types';
 export interface RoutineStep {
   id: string;
   text: Localized;
+  /** Symbol key from the shipped library. */
+  symbol?: string;
+  /** Older custom content only. */
   emoji?: string;
   image?: string;
   /** Photo taken on the device (custom routines). */
@@ -18,6 +21,7 @@ export interface RoutineStep {
 export interface Routine {
   id: string;
   title: Localized;
+  symbol?: string;
   emoji?: string;
   steps: RoutineStep[];
   source: 'template' | 'custom';
@@ -37,6 +41,7 @@ export interface ScheduleItem {
   /** Set when a plan change replaces this item (MD-10). */
   replacedBy?: string;
   changeReason?: Localized;
+  changeReasonSymbol?: string;
   changeReasonEmoji?: string;
   /** The user has acknowledged the change card. */
   changeSeen?: boolean;
@@ -55,5 +60,6 @@ export interface FirstThen {
   profileId: string;
   firstRoutineId: string;
   thenLabel: Localized;
+  thenSymbol?: string;
   thenEmoji?: string;
 }

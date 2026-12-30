@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { Check, Hand, SkipForward, Undo2, Volume2 } from 'lucide-react';
 import { useSettings } from '@/core/settings/SettingsContext';
 import { speak } from '@/core/audio/speech';
 import { platform } from '@/core/platform';
 import { useTapGuard } from '@/shared/useTapGuard';
+import { Pictogram } from '@/shared/ui/Pictogram';
 import { md, stepOf } from '../strings';
 import type { Routine } from '../types';
-import { StepVisual } from './StepVisual';
 import { StepTimer } from './StepTimer';
 
 interface Props {
@@ -14,7 +15,6 @@ interface Props {
   onDone: () => void;
   onUndo: () => void;
   onHelp: () => void;
-  onPause?: () => void;
   onSkip?: () => void;
 }
 
@@ -26,7 +26,7 @@ const DONE_GUARD_MS = 800;
  * It never moves on by itself; only "Done" advances.
  * Used by the real player and by the editor's preview.
  */
-export function StepPlayer({ routine, index, onDone, onUndo, onHelp, onPause, onSkip }: Props) {
+export function StepPlayer({ routine, index, onDone, onUndo, onHelp, onSkip }: Props) {
   const { L, settings } = useSettings();
   const step = routine.steps[index];
   const lastDone = useRef(0);
@@ -36,7 +36,7 @@ export function StepPlayer({ routine, index, onDone, onUndo, onHelp, onPause, on
   // Read each step aloud when it appears (if sound is on); only when the step changes.
   useEffect(() => {
     if (settings.soundOn && step) void say();
-  }, [routine.id, index]);
+  }, [routine.id, index]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const done = () => {
     const now = Date.now();
@@ -52,49 +52,44 @@ export function StepPlayer({ routine, index, onDone, onUndo, onHelp, onPause, on
 
   return (
     <div className="md-player">
-      <p className="md-player__meta">
-        <span>
-          {routine.emoji} {L(routine.title)}
-        </span>
-        <span>{stepOf(settings.lang, index + 1, total)}</span>
-      </p>
-      <ol className="md-dots" aria-hidden="true">
-        {routine.steps.map((s, i) => (
-          <li key={s.id} className={i < index ? 'is-done' : i === index ? 'is-current' : ''} />
-        ))}
-      </ol>
+      <div className="md-player__progress">
+        <span className="md-player__count">{stepOf(settings.lang, index + 1, total)}</span>
+        <ol className="segments" aria-hidden="true">
+          {routine.steps.map((s, i) => (
+            <li key={s.id} className={i < index ? 'is-done' : i === index ? 'is-current' : ''} />
+          ))}
+        </ol>
+      </div>
 
       <div className="md-step" aria-live="polite">
-        <StepVisual photo={step.photo} image={step.image} emoji={step.emoji ?? routine.emoji} />
+        <div className="md-step__picture">
+          <Pictogram symbol={step.symbol} photo={step.photo} emoji={step.emoji ?? routine.emoji} size="xl" />
+        </div>
         <p className="md-step__text">{L(step.text)}</p>
-        <button type="button" data-scan className="bar-btn" onClick={() => void say()}>
-          🔊 {L(md.hearAgain)}
+        <button type="button" data-scan className="btn btn--soft" onClick={() => void say()}>
+          <Volume2 /> {L(md.hearAgain)}
         </button>
       </div>
 
       {settings.timersOn && step.timerSeconds ? <StepTimer key={step.id} seconds={step.timerSeconds} /> : null}
 
-      <button type="button" data-scan className="md-done" {...doneGuard}>
-        ✓ {L(md.done)}
-      </button>
-
-      <div className="md-player__actions">
-        <button type="button" data-scan className="bar-btn" onClick={onUndo} disabled={index === 0}>
-          ↶ {L(md.undo)}
+      <div className="md-player__bottom">
+        <button type="button" data-scan className="btn btn--primary btn--xl btn--block md-done" {...doneGuard}>
+          <Check strokeWidth={3} /> {L(md.done)}
         </button>
-        {onPause && (
-          <button type="button" data-scan className="bar-btn" onClick={onPause}>
-            ⏸ {L(md.pause)}
+        <div className={`md-player__actions ${onSkip ? '' : 'md-player__actions--two'}`}>
+          <button type="button" data-scan className="action" onClick={onUndo} disabled={index === 0}>
+            <Undo2 /> {L(md.undo)}
           </button>
-        )}
-        <button type="button" data-scan className="bar-btn" onClick={onHelp}>
-          🙋 {L(md.help)}
-        </button>
-        {onSkip && (
-          <button type="button" data-scan className="bar-btn" onClick={onSkip}>
-            ⏭ {L(md.skip)}
+          <button type="button" data-scan className="action" onClick={onHelp}>
+            <Hand /> {L(md.help)}
           </button>
-        )}
+          {onSkip && (
+            <button type="button" data-scan className="action" onClick={onSkip}>
+              <SkipForward /> {L(md.skip)}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

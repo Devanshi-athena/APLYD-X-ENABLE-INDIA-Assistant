@@ -1,9 +1,12 @@
 export type Lang = 'en' | 'ta';
 
-/** Any text shown to users exists in both languages. */
+/**
+ * Any text shown to users. English is required; Tamil is added when content
+ * has been translated and checked by a native speaker (hidden until then).
+ */
 export interface Localized {
   en: string;
-  ta: string;
+  ta?: string;
 }
 
 export const LANGS: Lang[] = ['en', 'ta'];

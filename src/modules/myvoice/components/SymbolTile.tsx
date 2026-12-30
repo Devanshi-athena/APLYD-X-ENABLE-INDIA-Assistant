@@ -1,33 +1,27 @@
 import { useSettings } from '@/core/settings/SettingsContext';
-import { useBlobUrl } from '@/shared/media';
 import { useTapGuard } from '@/shared/useTapGuard';
+import { Pictogram, type PictSize } from '@/shared/ui/Pictogram';
 import type { AacSymbol } from '../types';
 
-export function SymbolVisual({ symbol, photo, size = 'md' }: { symbol: AacSymbol; photo?: Blob; size?: 'sm' | 'md' }) {
-  const photoUrl = useBlobUrl(photo);
-  const src = photoUrl ?? (symbol.image ? `./symbols/${symbol.image}` : undefined);
-  return (
-    <span className={`sym-visual sym-visual--${size}`} aria-hidden="true">
-      {src ? <img src={src} alt="" draggable={false} /> : <span className="sym-emoji">{symbol.emoji ?? '⭐'}</span>}
-    </span>
-  );
+export function SymbolVisual({ symbol, photo, size = 'md' }: { symbol: AacSymbol; photo?: Blob; size?: PictSize }) {
+  return <Pictogram symbol={symbol.symbol} photo={photo} emoji={symbol.emoji} size={size} />;
 }
 
 interface Props {
   symbol: AacSymbol;
   photo?: Blob;
   onSelect: () => void;
-  variant?: 'symbol' | 'category' | 'urgent' | 'core' | 'action';
+  variant?: 'word' | 'core' | 'urgent' | 'action';
 }
 
-/** A selectable picture with its label (picture + text together, never colour alone). */
-export function SymbolTile({ symbol, photo, onSelect, variant = 'symbol' }: Props) {
+/** A selectable picture with its label. Colour shows the word type; the label always carries the meaning. */
+export function SymbolTile({ symbol, photo, onSelect, variant = 'word' }: Props) {
   const { L } = useSettings();
   const guard = useTapGuard(onSelect);
   return (
-    <button type="button" data-scan className={`sym sym--${variant}`} {...guard}>
+    <button type="button" data-scan className={`tile tile--${variant} kind--${symbol.kind ?? 'thing'}`} {...guard}>
       <SymbolVisual symbol={symbol} photo={photo} />
-      <span className="sym-label">{L(symbol.label)}</span>
+      <span className="tile__label">{L(symbol.label)}</span>
     </button>
   );
 }

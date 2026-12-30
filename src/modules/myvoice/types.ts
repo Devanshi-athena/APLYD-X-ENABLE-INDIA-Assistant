@@ -1,20 +1,23 @@
-import type { Localized } from '@/core/i18n/types';
+import type { Lang, Localized } from '@/core/i18n/types';
 
 /**
- * A picture that can be selected. `speech` is what is spoken when it differs
- * from the label (e.g. label "Water", speech "I want water").
- *
- * NOTE (research question): Tamil word order differs from English, so joining
- * single words does not always make a natural Tamil sentence. The prototype
- * therefore supports whole-phrase symbols as well as single words.
+ * Word types, colour-coded the way most AAC boards are (modified Fitzgerald
+ * key), so users learn where kinds of words live.
+ */
+export type WordKind = 'person' | 'action' | 'describe' | 'social' | 'question' | 'thing' | 'negation' | 'urgent';
+
+/**
+ * A picture that can be selected. `speech` is what is spoken when it is used
+ * on its own and differs from the label (label "Water", speech "I want water").
  */
 export interface AacSymbol {
   id: string;
   label: Localized;
   speech?: Localized;
-  /** Path under public/symbols (Mulberry SVG) or an uploaded photo. */
-  image?: string;
-  /** Placeholder until licensed symbols are added. */
+  /** Symbol key from the shipped library (src/core/symbols). */
+  symbol?: string;
+  kind?: WordKind;
+  /** Placeholder for words without a picture. */
   emoji?: string;
   /** Pre-generated audio files under public/audio. */
   audio?: Partial<Localized>;
@@ -23,15 +26,14 @@ export interface AacSymbol {
 export interface AacCategory {
   id: string;
   label: Localized;
-  emoji?: string;
-  image?: string;
+  symbol: string;
   symbolIds: string[];
 }
 
 export interface AacBoard {
   /** Always-visible core words; positions never change (motor planning). */
   coreWordIds: string[];
-  /** Pain / Stop / Help / Toilet: reachable from every screen (MV-07). */
+  /** Pain / Stop / Help / Toilet: one tap from every screen (MV-07). */
   urgentIds: string[];
   categories: AacCategory[];
   symbols: Record<string, AacSymbol>;
@@ -42,11 +44,11 @@ export interface CustomSymbol extends AacSymbol {
   profileId: string;
   categoryId: string;
   photo?: Blob;
-  recording?: Partial<Record<'en' | 'ta', Blob>>;
+  recording?: Partial<Record<Lang, Blob>>;
   createdAt: number;
 }
 
-/** "It's not here" list for the caregiver to review later. */
+/** "It's not here" list for the helper to review later. */
 export interface MissingWord {
   id?: number;
   profileId: string;

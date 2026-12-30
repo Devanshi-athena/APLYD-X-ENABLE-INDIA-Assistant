@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Play, Square, Timer } from 'lucide-react';
 import { useSettings } from '@/core/settings/SettingsContext';
 import { platform } from '@/core/platform';
 import { md } from '../strings';
@@ -22,31 +23,39 @@ export function StepTimer({ seconds }: { seconds: number }) {
   }, [left, settings.vibrationOn]);
 
   const running = left !== null && left > 0;
-  const pct = left === null ? 100 : (left / seconds) * 100;
+  const value = left ?? seconds;
+  const pct = left === null ? 1 : left / seconds;
+  const R = 20;
+  const C = 2 * Math.PI * R;
 
   return (
     <div className="md-timer">
-      <div className="md-timer__track" role="progressbar" aria-valuemin={0} aria-valuemax={seconds} aria-valuenow={left ?? seconds} aria-label={`${left ?? seconds} ${L(md.sec)}`}>
-        <div className="md-timer__fill" style={{ width: `${pct}%` }} />
-      </div>
-      <div className="choice-row md-timer__row">
+      <svg className="md-timer__ring" viewBox="0 0 48 48" role="progressbar" aria-valuemin={0} aria-valuemax={seconds} aria-valuenow={value} aria-label={`${value} ${L(md.sec)}`}>
+        <circle cx="24" cy="24" r={R} className="md-timer__track" />
+        <circle cx="24" cy="24" r={R} className="md-timer__fill" strokeDasharray={C} strokeDashoffset={C * (1 - pct)} />
+      </svg>
+      <div className="md-timer__body">
         <span className="md-timer__count">
-          ⏱ {left ?? seconds} {L(md.sec)}
+          {value} {L(md.sec)}
         </span>
-        {running ? (
-          <button type="button" data-scan className="bar-btn" onClick={() => setLeft(null)}>
-            ⏹ {L(md.stopTimer)}
-          </button>
+        {left === 0 ? (
+          <span className="small" role="status">
+            {L(md.timeUp)}
+          </span>
         ) : (
-          <button type="button" data-scan className="bar-btn" onClick={() => setLeft(seconds)}>
-            ▶ {L(md.startTimer)}
-          </button>
+          <span className="small muted">
+            <Timer aria-hidden="true" className="md-inline-icon" /> {L(md.timer)}
+          </span>
         )}
       </div>
-      {left === 0 && (
-        <p className="md-timer__done" role="status">
-          {L(md.timeUp)}
-        </p>
+      {running ? (
+        <button type="button" data-scan className="btn btn--secondary btn--sm" onClick={() => setLeft(null)}>
+          <Square /> {L(md.stopTimer)}
+        </button>
+      ) : (
+        <button type="button" data-scan className="btn btn--soft btn--sm" onClick={() => setLeft(seconds)}>
+          <Play /> {L(md.startTimer)}
+        </button>
       )}
     </div>
   );
