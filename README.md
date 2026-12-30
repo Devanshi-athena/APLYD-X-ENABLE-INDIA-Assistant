@@ -7,6 +7,16 @@ currently English only; Tamil is built in and can be switched on in
 
 Progress and next steps: [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## Live app
+
+**https://devanshi-athena.github.io/APLYD-X-ENABLE-INDIA-Assistant/**
+
+<img src="docs/qr-code.png" alt="QR code for the live app" width="180">
+
+Open the link on a phone or laptop. To install it, use the browser's
+"Add to Home screen" or "Install app" option. After the first visit it also
+works offline.
+
 ## Run
 
 ```bash
@@ -22,9 +32,9 @@ then switch the browser or device to offline/airplane mode and reload.
 
 ## Deploy (free)
 
-`dist/` is plain static files. Use Cloudflare Pages or Netlify (build command
-`npm run build`, output `dist`). HTTPS is required for install, offline use
-and the microphone, and both hosts provide it.
+Every push to `main` runs the tests, builds the app and publishes it to
+GitHub Pages (`.github/workflows/ci.yml`). Pull requests are tested and built
+but not published. `dist/` is plain static files, so any static host works.
 
 ## Structure
 

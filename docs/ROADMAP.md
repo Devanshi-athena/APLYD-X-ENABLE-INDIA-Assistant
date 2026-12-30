@@ -7,10 +7,10 @@ Work in order. Each item is checked off when it is built, tested and pushed.
 - [x] **1. Project setup.** Offline PWA shell, home screen, settings, on-device storage, backup/restore, switch scanning, CI.
 - [x] **2. MyVoice.** Picture board, sentence bar (speak, show, undo, clear), urgent shortcuts, core words, "It's not here", large-text fallback, word editor with photo and own voice, edit PIN.
 - [x] **3. English only.** Tamil hidden from users; content stays bilingual for later.
+- [x] **4. Free hosting.** Auto-deploy every push to GitHub Pages; shareable link and QR code for testers.
 
 ## Next
 
-- [ ] **4. Free hosting.** Auto-deploy every push to GitHub Pages; shareable link and QR code for testers.
 - [ ] **5. MyDay.**
   - [ ] Today view: now / next schedule
   - [ ] Step player: one step per screen, picture, text, replayable audio, never auto-advances
