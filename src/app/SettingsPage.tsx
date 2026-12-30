@@ -4,6 +4,7 @@ import type { Settings } from '@/core/settings/types';
 import { AppHeader } from '@/shared/components/AppHeader';
 import { BigButton } from '@/shared/components/BigButton';
 import { isMultilingual } from '@/config';
+import { PinSettings } from '@/shared/components/PinSettings';
 import { exportBackup, exportTestLog, importBackup, resetAll } from '@/data/backup';
 
 function Choices<T extends string | number | boolean>({
@@ -70,6 +71,8 @@ export function SettingsPage() {
         <Choices legend={t('highContrast')} value={settings.highContrast} options={yesNo} onChange={(highContrast) => update({ highContrast })} />
         <Choices legend={t('reduceMotion')} value={settings.reduceMotion} options={yesNo} onChange={(reduceMotion) => update({ reduceMotion })} />
         <Choices legend={t('sound')} value={settings.soundOn} options={yesNo} onChange={(soundOn) => update({ soundOn })} />
+        <Choices legend={t('vibration')} value={settings.vibrationOn} options={yesNo} onChange={(vibrationOn) => update({ vibrationOn })} />
+        <Choices legend={t('timers')} value={settings.timersOn} options={yesNo} onChange={(timersOn) => update({ timersOn })} />
         <Choices
           legend={t('gridSize')}
           value={settings.gridColumns}
@@ -106,6 +109,8 @@ export function SettingsPage() {
             onChange={(scanSpeedMs) => update({ scanSpeedMs })}
           />
         )}
+
+        <PinSettings />
 
         <fieldset className="field">
           <legend>{t('backup')}</legend>

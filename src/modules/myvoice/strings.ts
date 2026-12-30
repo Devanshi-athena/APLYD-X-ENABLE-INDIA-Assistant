@@ -54,16 +54,4 @@ export const mv = {
   addedWords: { en: 'Added words', ta: 'சேர்த்த சொற்கள்' },
   delete: { en: 'Delete', ta: 'நீக்கு' },
   confirmDelete: { en: 'Delete this word?', ta: 'இந்தச் சொல்லை நீக்கவா?' },
-  // lock
-  pinEnter: { en: 'Enter the edit PIN', ta: 'திருத்த PIN-ஐ உள்ளிடவும்' },
-  pinWrong: { en: 'Wrong PIN. Try again.', ta: 'தவறான PIN. மீண்டும் முயலவும்.' },
-  unlock: { en: 'Unlock', ta: 'திற' },
-  pinTitle: { en: 'Edit lock', ta: 'திருத்தப் பூட்டு' },
-  pinHelp: {
-    en: 'Optional. With a PIN, only helpers can change words. 4 to 8 digits.',
-    ta: 'விருப்பத்திற்குரியது. PIN இருந்தால் உதவியாளர்கள் மட்டுமே சொற்களை மாற்ற முடியும்.',
-  },
-  pinSave: { en: 'Save PIN', ta: 'PIN சேமி' },
-  pinRemove: { en: 'Remove PIN', ta: 'PIN நீக்கு' },
-  pinIsSet: { en: 'A PIN is set.', ta: 'PIN அமைக்கப்பட்டுள்ளது.' },
 } satisfies Record<string, Localized>;

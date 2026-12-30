@@ -18,6 +18,10 @@ export interface Settings {
   holdMs: number;
   /** Ignore a second activation within this time (repeat-tap guard). */
   repeatGuardMs: number;
+  /** MyDay step timers can be switched off entirely (MD-08). */
+  timersOn: boolean;
+  /** Sound, vibration and motion are set independently (MD-11). */
+  vibrationOn: boolean;
   activeProfileId: string;
 }
 
@@ -32,5 +36,7 @@ export const DEFAULT_SETTINGS: Settings = {
   gridColumns: 3,
   holdMs: 0,
   repeatGuardMs: 0,
+  timersOn: true,
+  vibrationOn: true,
   activeProfileId: 'demo',
 };

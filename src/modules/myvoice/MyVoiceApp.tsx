@@ -6,10 +6,12 @@ import './myvoice.css';
 /** MyVoice routes: /myvoice (board) and /myvoice/edit (helper screen). */
 export default function MyVoiceApp() {
   return (
-    <Routes>
-      <Route index element={<BoardScreen />} />
-      <Route path="edit" element={<EditorScreen />} />
-      <Route path="*" element={<BoardScreen />} />
-    </Routes>
+    <div className="module module--myvoice">
+      <Routes>
+        <Route index element={<BoardScreen />} />
+        <Route path="edit" element={<EditorScreen />} />
+        <Route path="*" element={<BoardScreen />} />
+      </Routes>
+    </div>
   );
 }

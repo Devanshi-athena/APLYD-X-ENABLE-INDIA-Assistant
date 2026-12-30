@@ -8,18 +8,18 @@ Work in order. Each item is checked off when it is built, tested and pushed.
 - [x] **2. MyVoice.** Picture board, sentence bar (speak, show, undo, clear), urgent shortcuts, core words, "It's not here", large-text fallback, word editor with photo and own voice, edit PIN.
 - [x] **3. English only.** Tamil hidden from users; content stays bilingual for later.
 - [x] **4. Free hosting.** Auto-deploy every push to GitHub Pages; shareable link and QR code for testers.
+- [x] **5. MyDay.**
+  - [x] Today view: now / next schedule
+  - [x] Step player: one step per screen, picture, text, replayable audio, never auto-advances
+  - [x] Done, undo, pause and resume (same step after restart)
+  - [x] Skip and "I need help"
+  - [x] First–Then board
+  - [x] Optional visual timer (never forced)
+  - [x] Plan-change card with reason
+  - [x] Routine editor (PIN, photos, own voice) with 3 demo routines
 
 ## Next
 
-- [ ] **5. MyDay.**
-  - [ ] Today view: now / next schedule
-  - [ ] Step player: one step per screen, picture, text, replayable audio, never auto-advances
-  - [ ] Done, undo, pause and resume (same step after restart)
-  - [ ] Skip and "I need help"
-  - [ ] First–Then board
-  - [ ] Optional visual timer (never forced)
-  - [ ] Plan-change card with reason
-  - [ ] Routine editor (PIN, photos, own voice) with 3 demo routines
 - [ ] **6. DeviceCare** (manual wheelchair).
   - [ ] Choose device, including "My device is not listed"
   - [ ] How-to-use guides

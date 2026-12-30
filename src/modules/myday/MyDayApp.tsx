@@ -1,19 +1,23 @@
-import { useSettings } from '@/core/settings/SettingsContext';
-import { ModulePlaceholder } from '@/shared/components/ModulePlaceholder';
-import { routineTemplates } from './data/templates';
+import { Route, Routes } from 'react-router';
+import { TodayScreen } from './TodayScreen';
+import { PlayerScreen } from './PlayerScreen';
+import { FirstThenScreen } from './FirstThenScreen';
+import { EditorScreen } from './EditorScreen';
+import { RoutineEditScreen } from './RoutineEditScreen';
+import './myday.css';
 
-// Entry screen for MyDay. Next: now/next schedule, step player, First-Then, editor.
+/** MyDay routes: today, step player, First–Then, and the helper editors. */
 export default function MyDayApp() {
-  const { L, t } = useSettings();
   return (
-    <ModulePlaceholder title={{ en: 'MyDay', ta: 'MyDay' }} tagline={t('mydayTag')} accent="var(--myday)">
-      <ul className="preview-list" aria-label="Routines">
-        {routineTemplates.map((r) => (
-          <li key={r.id}>
-            {r.emoji} {L(r.title)} · {r.steps.length}
-          </li>
-        ))}
-      </ul>
-    </ModulePlaceholder>
+    <div className="module module--myday">
+      <Routes>
+        <Route index element={<TodayScreen />} />
+        <Route path="play/:routineId" element={<PlayerScreen />} />
+        <Route path="first-then" element={<FirstThenScreen />} />
+        <Route path="edit" element={<EditorScreen />} />
+        <Route path="routine/:id" element={<RoutineEditScreen />} />
+        <Route path="*" element={<TodayScreen />} />
+      </Routes>
+    </div>
   );
 }

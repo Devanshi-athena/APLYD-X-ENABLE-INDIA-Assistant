@@ -1,11 +1,16 @@
-import type { Localized } from '@/core/i18n/types';
+import type { Lang, Localized } from '@/core/i18n/types';
 
 export interface RoutineStep {
   id: string;
   text: Localized;
   emoji?: string;
   image?: string;
+  /** Photo taken on the device (custom routines). */
+  photo?: Blob;
+  /** Pre-generated audio files under public/audio. */
   audio?: Partial<Localized>;
+  /** Helper's own recorded prompt. */
+  recording?: Partial<Record<Lang, Blob>>;
   /** Optional, never forced (MD-08). */
   timerSeconds?: number;
 }
@@ -32,6 +37,9 @@ export interface ScheduleItem {
   /** Set when a plan change replaces this item (MD-10). */
   replacedBy?: string;
   changeReason?: Localized;
+  changeReasonEmoji?: string;
+  /** The user has acknowledged the change card. */
+  changeSeen?: boolean;
 }
 
 /** Saved after every tap so a restart resumes at the same step (MD-04). */
