@@ -21,7 +21,14 @@ reliably, without a helper guessing for them.
 - If sound fails, the message is shown in large text for the listener to read.
 - Access settings: text size, high contrast, hold to select, ignore repeated
   taps, switch access.
-- English only. Works offline. No login. Data stays on the phone.
+- English only. Works offline. No login.
+
+## Where data is stored
+
+No database or server is connected. Everything (added words, photos,
+recordings and settings) is stored on the phone, inside the browser. It is not
+shared between devices. If the browser data is cleared or the phone is
+changed, it is lost unless a backup file was saved (Settings → Your data).
 
 ## Assumptions (to check in testing)
 
@@ -34,5 +41,9 @@ reliably, without a helper guessing for them.
    personal words (names, foods, places) over time.
 5. A helper is available for set-up and to add words.
 6. Users prefer a device voice now; recorded or natural voices come later.
-7. Tamil will be needed for most users in Tamil Nadu; it is added later with
-   native speakers.
+7. English alone is not enough. More languages are needed to make it useful
+   for more people, starting with Tamil, then other Indian languages. Each
+   language is added with native speakers, with words and voice checked.
+8. Keeping data only on the phone is acceptable for the prototype. A secure
+   online backup will be needed later, so data is not lost and helpers can
+   manage it.
