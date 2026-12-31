@@ -1,4 +1,4 @@
-import { Delete, Maximize2, RotateCcw, Volume2, X } from 'lucide-react';
+import { Maximize2, RotateCcw, Undo2, Volume2, X } from 'lucide-react';
 import { useSettings } from '@/core/settings/SettingsContext';
 import { useTapGuard } from '@/shared/useTapGuard';
 import type { Localized } from '@/core/i18n/types';
@@ -27,7 +27,7 @@ interface Props {
   onRestore: () => void;
 }
 
-/** Message bar: speak, show, delete last and clear are always one tap away (MV-02, MV-03). */
+/** Message bar: speak, show, undo and clear are always one tap away (MV-02, MV-03). */
 export function SentenceBar({ state, onSpeak, onShow, onUndo, onClear, onRestore }: Props) {
   const { L, settings } = useSettings();
   const empty = state.items.length === 0;
@@ -59,7 +59,7 @@ export function SentenceBar({ state, onSpeak, onShow, onUndo, onClear, onRestore
       )}
       <div className="msg__tools">
         <Action icon={<Maximize2 />} label={mv.show} onClick={onShow} disabled={empty} />
-        <Action icon={<Delete />} label={mv.deleteLast} onClick={onUndo} disabled={empty} />
+        <Action icon={<Undo2 />} label={mv.undo} onClick={onUndo} disabled={empty} />
         {empty && state.lastCleared ? (
           <Action icon={<RotateCcw />} label={mv.restore} onClick={onRestore} />
         ) : (

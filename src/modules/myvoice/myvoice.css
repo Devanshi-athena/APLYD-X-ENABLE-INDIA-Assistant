@@ -58,31 +58,60 @@
 :root[data-contrast='high'] .tile .pict { background: #fff; border-radius: 10px; }
 
 .mv-urgent { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
-.mv-urgent .tile { min-height: 4.5rem; padding: 0.35rem 0.25rem; gap: 0.15rem; border-width: 1.5px; }
-.mv-urgent .tile .pict { width: 2.25rem; max-width: none; flex-shrink: 0; }
-.mv-urgent .tile__label { font-size: 0.9rem; overflow-wrap: normal; word-break: keep-all; }
+.mv-urgent .tile { min-height: 4.75rem; padding: 0.4rem 0.25rem; gap: 0.2rem; border-width: 1.5px; }
+.mv-urgent .tile .pict { width: 2.5rem; max-width: none; flex-shrink: 0; }
+.mv-urgent .tile__label { font-size: 0.95rem; overflow-wrap: normal; word-break: keep-all; }
 
-.mv-core { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; }
-.mv-core .tile { min-height: 4.75rem; padding: 0.35rem 0.2rem; gap: 0.15rem; border-radius: 12px; }
-.mv-core .tile .pict { width: 2.5rem; }
-.mv-core .tile__label { font-size: 0.78rem; letter-spacing: -0.02em; overflow-wrap: normal; }
+/* Core words: 12 fixed positions. 4 per row on phones, 6 on wider screens. */
+.mv-core { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.mv-core .tile { min-height: 5.5rem; padding: 0.4rem 0.25rem; gap: 0.2rem; }
+.mv-core .tile .pict { width: 3rem; max-width: none; }
+.mv-core .tile__label { font-size: 0.95rem; overflow-wrap: normal; }
 
-.mv-tabs { display: flex; gap: 0.4rem; overflow-x: auto; padding: 0.15rem 0.1rem 0.4rem; scrollbar-width: thin; }
-.mv-tab {
-  display: inline-flex; align-items: center; gap: 0.4rem; flex-shrink: 0;
-  min-height: var(--tap); padding: 0.3rem 0.9rem 0.3rem 0.5rem; border-radius: 99px;
-  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
-  font-weight: 650; cursor: pointer;
+/* Topics: all visible at once, fixed order. */
+.mv-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.mv-topic {
+  display: flex; align-items: center; gap: 0.65rem; min-width: 0;
+  min-height: 4.25rem; padding: 0.45rem 0.75rem 0.45rem 0.45rem;
+  border-radius: 16px; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--text); font-weight: 700; font-size: 1.05rem; line-height: 1.2; text-decoration: none;
+  box-shadow: var(--shadow-sm, 0 1px 2px rgb(15 23 42 / 0.06));
 }
-.mv-tab .pict { background: #fff; border-radius: 50%; }
-.mv-tab[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
-:root[data-contrast='high'] .mv-tab[aria-pressed='true'] { color: #000; }
+.mv-topic:active { transform: scale(0.98); }
+.mv-topic .pict, .mv-topic__icon {
+  width: 3.25rem; height: 3.25rem; padding: 0.3rem; border-radius: 12px;
+  background: var(--accent-soft); flex-shrink: 0;
+}
+.mv-topic__icon { display: grid; place-items: center; color: var(--accent); }
+.mv-topic__icon svg { width: 1.6rem; height: 1.6rem; }
+.mv-topic__label { min-width: 0; overflow-wrap: break-word; }
+:root[data-contrast='high'] .mv-topic { background: #000; color: #fff; border: 2px solid #fff; }
+:root[data-contrast='high'] .mv-topic .pict { background: #fff; }
 
+/* Topic words */
 .mv-grid { display: grid; gap: 0.5rem; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
 .tile--action { --kind: #7c3aed; --kind-bg: #fff; border-style: dashed; }
 
-@media (min-width: 720px) {
-  .mv-core { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+@media (min-width: 600px) {
+  .mv-core { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mv-topics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+/* Laptop and tablet: keep tiles a comfortable size instead of stretching them. */
+@media (min-width: 900px) {
+  .mv { max-width: 920px; }
+  .mv-grid { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+}
+
 :root[data-textsize='lg'] .mv-core, :root[data-textsize='xl'] .mv-core { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 :root[data-textsize='lg'] .mv-urgent, :root[data-textsize='xl'] .mv-urgent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root[data-textsize='xl'] .mv-topics { grid-template-columns: minmax(0, 1fr); }
+:root[data-textsize='lg'] .mv-grid, :root[data-textsize='xl'] .mv-grid { grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); }
+
+/* Large text (150% / 200%): message bar stacks and scrolls with the page, so it never covers the board. */
+:root[data-textsize='lg'] .msg, :root[data-textsize='xl'] .msg { position: static; }
+:root[data-textsize='lg'] .msg__main, :root[data-textsize='xl'] .msg__main { flex-direction: column; }
+:root[data-textsize='lg'] .msg__speak, :root[data-textsize='xl'] .msg__speak { flex-direction: row; gap: 0.5rem; min-height: var(--tap); }
+:root[data-textsize='lg'] .msg__items, :root[data-textsize='xl'] .msg__items { min-height: 3.5rem; }
+:root[data-textsize='xl'] .msg__tools { grid-template-columns: minmax(0, 1fr); }
+:root[data-textsize='lg'] .msg__tools .action, :root[data-textsize='xl'] .msg__tools .action { overflow-wrap: normal; }
+:root[data-textsize='xl'] .msg__tools .action { flex-direction: row; gap: 0.5rem; }

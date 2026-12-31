@@ -56,6 +56,7 @@
   --topbar-h: 3.75rem;
   --tabbar-h: 4.25rem;
   --page-max: 1040px;
+  --rail-w: 6.5rem;
 
   font-size: calc(16px * var(--text-scale));
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Tamil', sans-serif;
@@ -149,6 +150,9 @@ button { font: inherit; color: inherit; }
 :root[data-contrast='high'] .topbar { background: #000; }
 .topbar__title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .topbar__title h1 { font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
+:root[data-textsize='xl'] .topbar__title h1 { font-size: 0.9rem; overflow-wrap: break-word; }
+/* Top-bar icons do not need to grow with text: keep them at a 56px target so the title fits. */
+:root[data-textsize='xl'] .topbar .icon-btn, :root[data-textsize='lg'] .topbar .icon-btn { width: 56px; height: 56px; }
 .topbar__sub { font-size: 0.85rem; color: var(--muted); }
 .topbar__actions { display: flex; gap: 0.25rem; align-items: center; }
 .topbar__brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.15rem; flex: 1; }
@@ -179,6 +183,18 @@ button { font: inherit; color: inherit; }
 .tabbar__item[aria-current='page'] .tabbar__icon { background: color-mix(in srgb, var(--tab-accent, var(--brand)) 13%, transparent); }
 .tabbar__label { overflow-wrap: anywhere; }
 :root[data-textsize='xl'] .tabbar__label, :root[data-textsize='lg'] .tabbar__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Laptops and tablets in landscape: the tab bar becomes a side menu. */
+@media (min-width: 1024px) {
+  .shell--tabs { padding-bottom: 0; padding-left: var(--rail-w); }
+  .tabbar {
+    top: 0; right: auto; width: var(--rail-w);
+    grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; align-content: start; gap: 0.35rem;
+    padding: 0.9rem 0.5rem; border-top: 0; border-right: 1px solid var(--border); box-shadow: none;
+  }
+  .tabbar__item { padding: 0.55rem 0.25rem; font-size: 0.8rem; }
+  .tabbar__icon { height: 2.1rem; }
+}
 
 /* Page layout -------------------------------------------------------------- */
 .page {
@@ -431,6 +447,12 @@ textarea.input { min-height: 5.5rem; resize: vertical; }
 
 /* Home --------------------------------------------------------------------- */
 .hello { display: flex; align-items: center; gap: 0.9rem; }
+/* Module wrappers use display: contents, so the cards themselves are the grid items. */
+.home-cards { display: grid; gap: 1.25rem; }
+@media (min-width: 1024px) {
+  .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-cards > .module--myvoice > * { grid-column: 1 / -1; }
+}
 .hello__avatar { width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.2rem; background: var(--brand-soft); color: var(--brand); text-decoration: none; flex-shrink: 0; }
 .hello__date { color: var(--muted); font-size: 0.95rem; }
 .module-tile { display: flex; align-items: center; gap: 0.9rem; }

@@ -48,6 +48,13 @@ describe('MyVoice demo board', () => {
     expect(demoBoard.urgentIds).toEqual(['pain', 'stop', 'help', 'toilet']);
     expect(demoBoard.coreWordIds).toHaveLength(12);
   });
+
+  it('keeps a small starter vocabulary (about 30-50 words) with each word in one place', () => {
+    const placed = [...demoBoard.coreWordIds, ...demoBoard.urgentIds, ...demoBoard.categories.flatMap((c) => c.symbolIds)];
+    expect(placed.length).toBeLessThanOrEqual(50);
+    expect(new Set(placed).size).toBe(placed.length);
+    expect(Object.keys(demoBoard.symbols).sort()).toEqual([...placed].sort());
+  });
 });
 
 describe('MyDay templates', () => {

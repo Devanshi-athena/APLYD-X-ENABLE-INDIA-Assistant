@@ -1,16 +1,17 @@
-import { useCallback, useReducer, useRef, useState, type CSSProperties } from 'react';
-import { Link } from 'react-router';
+import { useCallback, useState, type CSSProperties } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Keyboard, Pencil } from 'lucide-react';
+import { ArrowLeft, Keyboard, LayoutGrid, Pencil } from 'lucide-react';
 import { useSettings } from '@/core/settings/SettingsContext';
 import { TopBar } from '@/shared/ui/TopBar';
 import { Pictogram } from '@/shared/ui/Pictogram';
 import { db, logEvent } from '@/data/db';
 import { uid } from '@/shared/media';
-import { demoBoard, MY_WORDS_ID } from './data/board';
+import { demoBoard, MY_WORDS_ID, topicById } from './data/board';
 import { mv } from './strings';
-import { emptySentence, sentenceReducer, type SentenceItem } from './sentence';
+import type { SentenceItem } from './sentence';
 import { speakSentence } from './speakSentence';
+import { useSentence } from './SentenceContext';
 import type { AacSymbol, CustomSymbol } from './types';
 import { SymbolTile } from './components/SymbolTile';
 import { SentenceBar } from './components/SentenceBar';
@@ -18,17 +19,28 @@ import { LargeTextView } from './components/LargeTextView';
 import { NotHereDialog } from './components/NotHereDialog';
 
 const NOT_HERE: AacSymbol = { id: 'not-here', label: mv.notHere, symbol: 'what', kind: 'question' };
+const BOARD_PATH = '/myvoice';
 
+/**
+ * MyVoice board, following the two flows in the MVP deck:
+ *  - home (/myvoice): message bar, quick messages, fixed core words, all topics;
+ *  - topic (/myvoice/topic/:id): message bar, quick messages, that topic's words and "It's not here".
+ * The message is kept while moving between the two.
+ */
 export function BoardScreen() {
   const { L, t, settings } = useSettings();
   const pid = settings.activeProfileId;
-  const [sentence, dispatch] = useReducer(sentenceReducer, emptySentence);
-  const [categoryId, setCategoryId] = useState(demoBoard.categories[0].id);
+  const navigate = useNavigate();
+  const { topicId } = useParams();
+  const { sentence, dispatch, composeStart } = useSentence();
   const [overlay, setOverlay] = useState<{ items: SentenceItem[]; failed: boolean } | null>(null);
   const [notHereOpen, setNotHereOpen] = useState(false);
-  const composeStart = useRef<number | null>(null);
 
   const custom = useLiveQuery(() => db.customSymbols.where('profileId').equals(pid).sortBy('createdAt'), [pid]) ?? [];
+
+  const isMine = topicId === MY_WORDS_ID;
+  const topic = topicById(topicId);
+  const onTopic = isMine || !!topic;
 
   const toItem = (symbol: AacSymbol, c?: CustomSymbol): SentenceItem => ({ uid: uid(), symbol, recording: c?.recording, photo: c?.photo });
 
@@ -63,29 +75,32 @@ export function BoardScreen() {
     composeStart.current = null;
   };
 
-  const onUrgent = async (symbol: AacSymbol) => {
+  const onQuick = async (symbol: AacSymbol) => {
+    // Pain: also open "where does it hurt".
+    if (symbol.id === 'pain' && topicId !== 'pain') navigate(`${BOARD_PATH}/topic/pain`);
     const result = await say([toItem(symbol)]);
     logEvent({ profileId: pid, module: 'myvoice', event: 'urgent', data: { id: symbol.id, result } });
-    // Pain: go straight to "where does it hurt / how much".
-    if (symbol.id === 'pain') setCategoryId('pain');
   };
 
-  const category = demoBoard.categories.find((c) => c.id === categoryId);
-  const customHere = categoryId === MY_WORDS_ID ? custom : custom.filter((c) => c.categoryId === categoryId);
+  // Words added on the device show in their topic, and all of them in "My words".
+  const customHere = isMine ? custom : custom.filter((c) => c.categoryId === topicId);
   // Large text needs fewer columns to stay readable (200% => max 2, 150% => max 3).
   const maxCols = settings.textScale >= 2 ? 2 : settings.textScale >= 1.5 ? 3 : 6;
   const gridStyle = { '--cols': Math.min(settings.gridColumns, maxCols) } as CSSProperties;
+  const topicTitle = isMine ? L(mv.myWords) : topic ? L(topic.label) : '';
 
   return (
     <>
       <TopBar
-        title="MyVoice"
+        title={onTopic ? topicTitle : 'MyVoice'}
+        sub={onTopic ? 'MyVoice' : undefined}
+        back={onTopic ? BOARD_PATH : undefined}
         actions={
           <>
             <button type="button" data-scan className="icon-btn" aria-label={L(mv.typeIt)} onClick={() => setNotHereOpen(true)}>
               <Keyboard />
             </button>
-            <Link to="edit" data-scan className="icon-btn" aria-label={L(mv.edit)}>
+            <Link to={`${BOARD_PATH}/edit`} data-scan className="icon-btn" aria-label={L(mv.edit)}>
               <Pencil />
             </Link>
           </>
@@ -104,44 +119,69 @@ export function BoardScreen() {
           onRestore={() => dispatch({ type: 'restore' })}
         />
 
-        {/* Urgent shortcuts: one selection, always visible (MV-07) */}
+        {/* Quick messages: one tap, on every MyVoice screen (MV-07) */}
         <section aria-label={L(mv.urgent)} className="mv-urgent">
           {demoBoard.urgentIds.map((id) => (
-            <SymbolTile key={id} symbol={demoBoard.symbols[id]} variant="urgent" onSelect={() => onUrgent(demoBoard.symbols[id])} />
+            <SymbolTile key={id} symbol={demoBoard.symbols[id]} variant="urgent" onSelect={() => onQuick(demoBoard.symbols[id])} />
           ))}
         </section>
 
-        {/* Core words: fixed positions (motor planning) */}
-        <section aria-label={L(mv.coreWords)} className="mv-core">
-          {demoBoard.coreWordIds.map((id) => (
-            <SymbolTile key={id} symbol={demoBoard.symbols[id]} variant="core" onSelect={() => add(toItem(demoBoard.symbols[id]))} />
-          ))}
-        </section>
+        {onTopic ? (
+          <>
+            <section aria-label={topicTitle} className="mv-grid" style={gridStyle}>
+              {topic?.symbolIds.map((id) => (
+                <SymbolTile key={id} symbol={demoBoard.symbols[id]} onSelect={() => add(toItem(demoBoard.symbols[id]))} />
+              ))}
+              {customHere.map((c) => (
+                <SymbolTile key={c.id} symbol={c} photo={c.photo} onSelect={() => add(toItem(c, c))} />
+              ))}
+              <SymbolTile symbol={NOT_HERE} variant="action" onSelect={() => setNotHereOpen(true)} />
+            </section>
+            {isMine && custom.length === 0 && <p className="muted small">{L(mv.myWordsEmpty)}</p>}
+            <Link to={BOARD_PATH} data-scan className="btn btn--secondary btn--lg btn--block">
+              <ArrowLeft /> {L(mv.allTopics)}
+            </Link>
+          </>
+        ) : (
+          <>
+            {/* Core words: fixed positions (motor planning) */}
+            <section aria-labelledby="mv-core-h" className="section">
+              <h2 id="mv-core-h" className="section__title">
+                {L(mv.coreWords)}
+              </h2>
+              <div className="mv-core">
+                {demoBoard.coreWordIds.map((id) => (
+                  <SymbolTile key={id} symbol={demoBoard.symbols[id]} variant="core" onSelect={() => add(toItem(demoBoard.symbols[id]))} />
+                ))}
+              </div>
+            </section>
 
-        <nav className="mv-tabs" aria-label={L(mv.categories)}>
-          {demoBoard.categories.map((c) => (
-            <button key={c.id} type="button" data-scan className="mv-tab" aria-pressed={c.id === categoryId} onClick={() => setCategoryId(c.id)}>
-              <Pictogram symbol={c.symbol} size="xs" />
-              {L(c.label)}
-            </button>
-          ))}
-          <button type="button" data-scan className="mv-tab" aria-pressed={categoryId === MY_WORDS_ID} onClick={() => setCategoryId(MY_WORDS_ID)}>
-            <Pictogram symbol="i" size="xs" />
-            {L(mv.myWords)}
-            {custom.length > 0 && <span className="badge">{custom.length}</span>}
-          </button>
-        </nav>
-
-        <section aria-label={category ? L(category.label) : L(mv.myWords)} className="mv-grid" style={gridStyle}>
-          {category?.symbolIds.map((id) => (
-            <SymbolTile key={id} symbol={demoBoard.symbols[id]} onSelect={() => add(toItem(demoBoard.symbols[id]))} />
-          ))}
-          {customHere.map((c) => (
-            <SymbolTile key={c.id} symbol={c} photo={c.photo} onSelect={() => add(toItem(c, c))} />
-          ))}
-          <SymbolTile symbol={NOT_HERE} variant="action" onSelect={() => setNotHereOpen(true)} />
-        </section>
-        {categoryId === MY_WORDS_ID && custom.length === 0 && <p className="muted small">{L(mv.myWordsEmpty)}</p>}
+            {/* Topics: all visible, fixed order */}
+            <nav aria-labelledby="mv-topics-h" className="section">
+              <h2 id="mv-topics-h" className="section__title">
+                {L(mv.categories)}
+              </h2>
+              <div className="mv-topics">
+                {demoBoard.categories.map((c) => (
+                  <Link key={c.id} to={`${BOARD_PATH}/topic/${c.id}`} data-scan className="mv-topic">
+                    <Pictogram symbol={c.symbol} size="sm" />
+                    <span className="mv-topic__label">{L(c.label)}</span>
+                  </Link>
+                ))}
+                {custom.length > 0 && (
+                  <Link to={`${BOARD_PATH}/topic/${MY_WORDS_ID}`} data-scan className="mv-topic">
+                    <span className="mv-topic__icon" aria-hidden="true">
+                      <LayoutGrid />
+                    </span>
+                    <span className="mv-topic__label">
+                      {L(mv.myWords)} ({custom.length})
+                    </span>
+                  </Link>
+                )}
+              </div>
+            </nav>
+          </>
+        )}
         <p className="sr-only">{t('demoNote')}</p>
       </main>
 
@@ -162,12 +202,12 @@ export function BoardScreen() {
           onClose={() => setNotHereOpen(false)}
           onTyped={(word) => {
             void db.missingWords.add({ profileId: pid, note: word, createdAt: Date.now() });
-            add(toItem({ id: `typed-${uid()}`, label: { en: word, ta: word }, symbol: 'keyboard', kind: 'thing' }));
+            add(toItem({ id: `typed-${uid()}`, label: { en: word }, symbol: 'keyboard', kind: 'thing' }));
             logEvent({ profileId: pid, module: 'myvoice', event: 'not-here', data: { typed: true } });
             setNotHereOpen(false);
           }}
           onAskYesNo={() => {
-            void db.missingWords.add({ profileId: pid, note: category ? `(${L(category.label)}) ?` : '?', createdAt: Date.now() });
+            void db.missingWords.add({ profileId: pid, note: topic ? `(${L(topic.label)}) ?` : '?', createdAt: Date.now() });
             void say([toItem({ id: 'ask-yes-no', label: mv.askYesNo, symbol: 'what' })]);
             logEvent({ profileId: pid, module: 'myvoice', event: 'not-here', data: { typed: false } });
             setNotHereOpen(false);

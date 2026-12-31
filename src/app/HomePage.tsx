@@ -36,13 +36,15 @@ export function HomePage() {
         </Link>
       </header>
 
-      {modules.map((m) => (
-        <div key={m.id} className={`module module--${m.id}`}>
-          <Suspense fallback={<div className="card" style={{ minHeight: '8rem' }} aria-busy="true" />}>
-            <m.HomeCard />
-          </Suspense>
-        </div>
-      ))}
+      <div className="home-cards">
+        {modules.map((m) => (
+          <div key={m.id} className={`module module--${m.id}`}>
+            <Suspense fallback={<div className="card" style={{ minHeight: '8rem' }} aria-busy="true" />}>
+              <m.HomeCard />
+            </Suspense>
+          </div>
+        ))}
+      </div>
 
       <section className="section" aria-labelledby="apps-title">
         <h2 id="apps-title" className="section__title">

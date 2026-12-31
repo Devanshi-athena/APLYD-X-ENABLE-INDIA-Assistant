@@ -32,6 +32,11 @@ Work in order. Each item is checked off when it is built, tested and pushed.
   - [x] Onboarding and a Home dashboard (quick talk, today's routine, device status)
   - [x] Larger MyVoice vocabulary with colour-coded word types
   - [x] Symbol picker for words, steps and routines
+- [x] **MyVoice simplified (usability review).**
+  - [x] 50-word starter vocabulary: 4 quick messages, 12 fixed core words, 6 topics
+  - [x] Home screen (core words + all topics visible) and a topic screen, as in the deck flows
+  - [x] Larger tiles, "Undo" label, message kept between screens
+  - [x] Phone, tablet and laptop layouts (side menu on wide screens); 200% text fits on a phone
 
 ## Next
 
