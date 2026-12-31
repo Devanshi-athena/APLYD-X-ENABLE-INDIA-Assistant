@@ -68,8 +68,8 @@ const symbols: AacSymbol[] = [
   w('doctor', 'Doctor', 'person', 'doctor', 'I need a doctor'),
 
   // people
-  w('mum', 'Mom', 'person', 'mum'),
-  w('dad', 'Dad', 'person', 'dad'),
+  w('mum', 'Mother', 'person', 'mum'),
+  w('dad', 'Father', 'person', 'dad'),
   w('brother', 'Brother', 'person'),
   w('sister', 'Sister', 'person'),
   w('friends', 'Friends', 'person'),
